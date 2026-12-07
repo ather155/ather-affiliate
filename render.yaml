@@ -1,0 +1,23 @@
+# Render Blueprint: نشر السيرفر نفسه (Node) من الريبو ده.
+# Render بيقرأ الملف ده ويعمل Web Service بيشغّل src/server.js.
+# ملحوظة: خطة Render المجانية تخزينها مؤقت وبتعمل spin down بعد
+# الخمول، فملف db.json ممكن يتصفر مع إعادة النشر/التشغيل.
+services:
+  - type: web
+    name: ather-affiliate
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_PATH
+        value: /tmp/affiliate-db.json
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: INTEGRATION_SECRET
+        generateValue: true
