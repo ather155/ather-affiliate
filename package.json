@@ -1,0 +1,15 @@
+{
+  "description": "MVP نظام أفليت للتاجر والمسوّق — واجهة عربية RTL، أدوار وصلاحيات، منتجات وطلبات وعمولات وسحب",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "affiliate-mvp",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "type": "commonjs",
+  "version": "0.1.0"
+}
